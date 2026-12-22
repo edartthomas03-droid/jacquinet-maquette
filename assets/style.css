@@ -216,4 +216,10 @@ main>.avap{padding-bottom:0;padding-top:clamp(28px,4vw,48px)}
 .top .dv{min-height:46px;padding:8px 18px}
 @media(max-width:1020px){#menu .sub a{display:block}#menu .sub .autre{display:none}}
 
+/* entreprise : demandée seulement pour un projet professionnel */
+.soc{display:none}form:has([data-k=pro]:checked) .soc{display:block}
+.barre[hidden]{display:none!important}
+/* liens assez grands pour le doigt */
+.lien,.bas a,.pied p a:not(.gros),.fil a{display:inline-block;padding-block:5px}.ok a{padding-block:5px}
+
 .maq{margin:0;padding:8px 20px;background:#54483c;color:#fff;font-size:14px;text-align:center;max-width:none}.maq a{color:#fff}
