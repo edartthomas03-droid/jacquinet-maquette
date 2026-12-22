@@ -21,14 +21,6 @@ document.addEventListener('pointerdown', ev => { if (!dd.contains(ev.target)) so
 // Curseurs avant / après
 for (const r of $('.ba input')) r.addEventListener('input', () => r.parentNode.style.setProperty('--x', r.value + '%'));
 
-// Avant / après : un seul à la fois (sans JavaScript, ils s'affichent tous)
-for (const z of $('.avap')) {
-  const bs = $('.avap-l button', z), vs = $('.ba', z);
-  const show = n => { vs.forEach((v, i) => v.hidden = i !== n); bs.forEach((x, i) => x.setAttribute('aria-pressed', i === n)); };
-  bs.forEach((x, i) => x.addEventListener('click', () => show(i)));
-  $('.avap-l', z)[0].hidden = false; show(0);
-}
-
 // Réalisations : filtres, et 12 photos à la fois (sans JavaScript, tout est affiché)
 const g = $('.grille[data-max]')[0];
 if (g) {
