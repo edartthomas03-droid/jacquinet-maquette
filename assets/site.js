@@ -10,12 +10,26 @@ addEventListener('keydown', ev => ev.key === 'Escape' && menu(false));
 // Curseurs avant / après
 for (const r of $('.ba input')) r.addEventListener('input', () => r.parentNode.style.setProperty('--x', r.value + '%'));
 
-// Filtres des réalisations
-const f = $('.filtres button');
-for (const x of f) x.addEventListener('click', () => {
-  for (const y of f) y.setAttribute('aria-pressed', y === x);
-  for (const t of $('.tile')) t.hidden = x.dataset.f !== '' && t.dataset.cat !== x.dataset.f;
-});
+// Réalisations : filtres, et 12 photos à la fois (sans JavaScript, tout est affiché)
+const g = $('.grille[data-max]')[0];
+if (g) {
+  const f = $('.filtres button'), v = $('.voir')[0];
+  let k = '', n = +g.dataset.max;
+  const draw = () => {
+    const ok = $('.tile', g).filter(t => !k || t.dataset.cat === k);
+    for (const t of $('.tile', g)) t.hidden = !ok.slice(0, n).includes(t);
+    v.hidden = ok.length <= n; v.textContent = `Voir les ${ok.length - n} autres chantiers`;
+  };
+  for (const x of f) x.addEventListener('click', () => {
+    for (const y of f) y.setAttribute('aria-pressed', y === x);
+    k = x.dataset.f; n = +g.dataset.max; draw();
+  });
+  v.addEventListener('click', () => { const t = $('.tile:not([hidden])', g).length; n = 999; draw(); $('.tile:not([hidden]) .zoom', g)[t].focus({ preventScroll: true }); });
+  draw();
+}
+
+// Devis : le projet choisi sur la page précédente est déjà coché
+for (const c of $('#devis [data-k]')) if ('#' + c.dataset.k === location.hash) c.checked = true;
 
 // Agrandissement des photos
 if ($('.zoom').length) {
@@ -28,7 +42,7 @@ if ($('.zoom').length) {
   for (const z of $('.zoom')) z.addEventListener('click', () => {
     const cap = z.parentNode.querySelector('figcaption').children;
     i.src = z.dataset.full; i.alt = z.querySelector('img').alt;
-    p.textContent = cap[0].textContent + '. ' + cap[1].textContent + '.';
+    p.textContent = cap[0].textContent + '. ' + cap[1].textContent + '. ' + cap[2].textContent;
     d.showModal();
   });
 }
