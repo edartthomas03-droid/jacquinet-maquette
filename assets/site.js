@@ -7,7 +7,7 @@ const menu = on => { m.classList.toggle('on', on); b.setAttribute('aria-expanded
 b.addEventListener('click', () => menu(!m.classList.contains('on')));
 addEventListener('keydown', ev => ev.key === 'Escape' && menu(false));
 
-// « Nos travaux » : s'ouvre au survol, au clic et au clavier
+// « Nos services » : s'ouvre au survol, au clic et au clavier
 const dd = $('.dd')[0], db = $('.dd-b')[0];
 let au = 0, fin;
 const sous = on => { clearTimeout(fin); if (on && !dd.classList.contains('on')) au = Date.now(); dd.classList.toggle('on', on); db.setAttribute('aria-expanded', on); };
