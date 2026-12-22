@@ -7,6 +7,17 @@ const menu = on => { m.classList.toggle('on', on); b.setAttribute('aria-expanded
 b.addEventListener('click', () => menu(!m.classList.contains('on')));
 addEventListener('keydown', ev => ev.key === 'Escape' && menu(false));
 
+// « Nos travaux » : s'ouvre au survol, au clic et au clavier
+const dd = $('.dd')[0], db = $('.dd-b')[0];
+let au = 0, fin;
+const sous = on => { clearTimeout(fin); if (on && !dd.classList.contains('on')) au = Date.now(); dd.classList.toggle('on', on); db.setAttribute('aria-expanded', on); };
+db.addEventListener('click', () => sous(!dd.classList.contains('on') || Date.now() - au < 400));
+dd.addEventListener('pointerenter', ev => ev.pointerType === 'mouse' && sous(true));
+dd.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') fin = setTimeout(() => sous(false), 180); });
+dd.addEventListener('focusout', ev => { if (ev.relatedTarget && !dd.contains(ev.relatedTarget)) sous(false); });
+dd.addEventListener('keydown', ev => { if (ev.key === 'Escape' && dd.classList.contains('on')) { sous(false); db.focus(); } });
+document.addEventListener('pointerdown', ev => { if (!dd.contains(ev.target)) sous(false); });
+
 // Curseurs avant / après
 for (const r of $('.ba input')) r.addEventListener('input', () => r.parentNode.style.setProperty('--x', r.value + '%'));
 
