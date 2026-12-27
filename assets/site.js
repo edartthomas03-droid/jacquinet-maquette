@@ -3,20 +3,21 @@ const $ = (s, c = document) => [...c.querySelectorAll(s)];
 
 // Menu mobile
 const b = $('.burger')[0], m = document.getElementById('menu');
-const menu = on => { m.classList.toggle('on', on); b.setAttribute('aria-expanded', on); };
+const haut = () => { m.style.maxHeight = m.classList.contains('on') ? innerHeight - m.getBoundingClientRect().top + 'px' : ''; };  // le menu reste entier à l'écran
+const menu = on => { m.classList.toggle('on', on); b.setAttribute('aria-expanded', on); haut(); if (!on) { const s = $('.dd')[0]; s.classList.remove('on'); s.firstElementChild.setAttribute('aria-expanded', false); } };
 b.addEventListener('click', () => menu(!m.classList.contains('on')));
-addEventListener('keydown', ev => ev.key === 'Escape' && menu(false));
+addEventListener('keydown', ev => { if (ev.key === 'Escape' && m.classList.contains('on')) { menu(false); b.focus(); } });
 
-// « Nos services » : s'ouvre au survol, au clic et au clavier
+// « Nos services » : fermé au départ, s'ouvre et se ferme au clic (ou au clavier), jamais au survol
 const dd = $('.dd')[0], db = $('.dd-b')[0];
-let au = 0, fin;
-const sous = on => { clearTimeout(fin); if (on && !dd.classList.contains('on')) au = Date.now(); dd.classList.toggle('on', on); db.setAttribute('aria-expanded', on); };
-db.addEventListener('click', () => sous(!dd.classList.contains('on') || Date.now() - au < 400));
-dd.addEventListener('pointerenter', ev => ev.pointerType === 'mouse' && sous(true));
-dd.addEventListener('pointerleave', ev => { if (ev.pointerType === 'mouse') fin = setTimeout(() => sous(false), 180); });
-dd.addEventListener('focusout', ev => { if (ev.relatedTarget && !dd.contains(ev.relatedTarget)) sous(false); });
+const sous = on => { dd.classList.toggle('on', on); db.setAttribute('aria-expanded', on); };
+db.addEventListener('click', () => sous(!dd.classList.contains('on')));
+const large = matchMedia('(min-width:1141px)');
+dd.addEventListener('focusout', ev => { if (large.matches && ev.relatedTarget && !dd.contains(ev.relatedTarget)) sous(false); });
 dd.addEventListener('keydown', ev => { if (ev.key === 'Escape' && dd.classList.contains('on')) { sous(false); db.focus(); } });
-document.addEventListener('pointerdown', ev => { if (!dd.contains(ev.target)) sous(false); });
+document.addEventListener('pointerdown', ev => { if (large.matches && !dd.contains(ev.target)) sous(false); if (!ev.target.closest('.top')) menu(false); });
+addEventListener('resize', haut); addEventListener('scroll', haut, { passive: true });
+large.addEventListener('change', () => { menu(false); sous(false); });
 
 // Curseurs avant / après
 for (const r of $('.ba input')) r.addEventListener('input', () => r.parentNode.style.setProperty('--x', r.value + '%'));
